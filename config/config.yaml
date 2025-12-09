@@ -1,0 +1,34 @@
+# Unstructured PDF Parser Configuration
+
+# Input/Output paths
+paths:
+  pdf_dir: "data/pdfs"           # PDF files input directory
+  output_dir: "data/parsed"       # Parsing results output directory
+
+# Unstructured parser configuration
+unstructured:
+  # Parsing strategy: fast, hi_res, ocr_only, auto
+  # - fast: Quick parsing, text-based PDFs (recommended, no extra models needed)
+  # - hi_res: High resolution, better layout detection (requires extra dependencies)
+  # - ocr_only: OCR mode for scanned documents
+  # - auto: Automatic detection (may require HuggingFace models)
+  strategy: "fast"
+  
+  # Extract images from PDF
+  extract_images: true
+  
+  # Infer table structure
+  infer_table_structure: true
+  
+  # Include page breaks in output
+  include_page_breaks: true
+  
+  # Languages for OCR (if needed)
+  # Options: eng, chi_sim, chi_tra, jpn, kor, etc.
+  languages:
+    - "eng"
+
+# Logging configuration
+logging:
+  level: "INFO"
+  file: "logs/parser.log"
